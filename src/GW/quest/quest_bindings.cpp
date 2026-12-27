@@ -92,11 +92,18 @@ void RunNormalQuestString(int32_t quest_id, std::unordered_map<int32_t, AsyncStr
     store[quest_id] = AsyncStrEntry{};  // pre-create on caller thread (ready=false)
     auto temp = std::make_shared<std::wstring>();
     std::thread([quest_id, &store, decode, temp]() {
-        auto* quest = GW::quest::GetQuest(static_cast<GW::Constants::QuestID>(quest_id));
-        if (!quest) {
+        if (!GW::quest::GetQuest(static_cast<GW::Constants::QuestID>(quest_id))) {
             return;
         }
-        GW::game_thread::Enqueue([quest, decode, temp]() { decode(quest, *temp); });
+        // Resolve the quest again ON the game thread. The pointer taken here points into the game's quest log and the game
+        // refreshes (and frees) that data between this thread's lookup and the queued call, e.g. while a dialog opens; decoding
+        // the stale description string made the game's text parser assert `IsParam(data)` (crash 2026-10-31 17:45:01).
+        GW::game_thread::Enqueue([quest_id, decode, temp]() {
+            const auto* quest = GW::quest::GetQuest(static_cast<GW::Constants::QuestID>(quest_id));
+            if (quest) {
+                decode(quest, *temp);
+            }
+        });
         const auto start = std::chrono::steady_clock::now();
         while (temp->empty()) {
             std::this_thread::sleep_for(std::chrono::milliseconds(5));
