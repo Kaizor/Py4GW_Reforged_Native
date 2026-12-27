@@ -112,6 +112,8 @@ The build copies nothing. Copy these to `Py4GW_Reforged` by hand:
 
 ### `pybind11`
 
+A git submodule, v3.0.4. Run `git submodule update --init` once after cloning.
+
 Used for:
 
 - embedded Python interpreter lifetime

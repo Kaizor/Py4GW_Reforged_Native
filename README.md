@@ -58,6 +58,7 @@ Inside the game process it:
 
 Using the CMake presets (output goes to ./build):
 
+    git submodule update --init    # once: downloads pybind11
     cmake --preset vs2022-win32
     cmake --build --preset vs2022-win32-relwithdebinfo
 
