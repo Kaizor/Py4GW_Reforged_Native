@@ -134,7 +134,7 @@ the flag is pending, so scripts can raise it explicitly
 
 1. If a map is loaded, the account email is read from
    `CharContext::player_email`, stored as the anchor, and
-   `<dll_dir>/settings/<email>/` is created. The path is always rooted at
+   `user_data/<email>/` is created. The path is always rooted at
    the DLL directory (`process_manager::GetModuleDirectory()`), never the
    game process working directory.
 2. If not in a map but sitting in character select
@@ -146,7 +146,7 @@ the flag is pending, so scripts can raise it explicitly
 ImGui ini persistence is held off until the anchor exists: the imgui
 manager initializes with `io.IniFilename = nullptr` and, once
 `System::HasAccountEmail()` is true, points ImGui at
-`settings/<email>/imgui.ini` (loading it if present). The same directory
+`user_data/<email>/imgui.ini` (loading it if present). The same directory
 is the intended home for the autoexec script path and the remaining
 console persistence variables.
 

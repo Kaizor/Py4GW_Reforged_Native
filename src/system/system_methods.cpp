@@ -291,7 +291,7 @@ std::filesystem::path System::GetSettingsDirectory() const {
         return {};
     }
     std::lock_guard<std::mutex> lock(account_mutex_);
-    return process_manager::GetModuleDirectory() / "settings" / account_email_;
+    return process_manager::GetUserDataDirectory() / account_email_;
 }
 
 /* ---------------- System misc helpers ---------------- */

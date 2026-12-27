@@ -26,9 +26,9 @@ only in their document bodies, not their lifecycle.
 
 Separate root folder so JSON and INI never collide:
 
-- `JsonScope::Account` -> `json/<email>/<name>` (staged in memory until the
+- `JsonScope::Account` -> `user_data/<email>/<name>` (staged in memory until the
   account email anchor resolves, then bound).
-- `JsonScope::Global`  -> `json/Global/<name>` (bound immediately; shared by
+- `JsonScope::Global`  -> `user_data/global/<name>` (bound immediately; shared by
   every account/process on the machine).
 - `JsonScope::Root`    -> `<name>` at the module directory (bound
   immediately; reserved for core files).
@@ -106,7 +106,7 @@ replay and just write their tree directly (the journal is still cleared).
 ## Cross-account copy
 
 Same intent as settings: push this account's config into ANOTHER account's
-file on disk (`json/<target_email>/<name>`), picked up on the target's
+file on disk (`user_data/<target_email>/<name>`), picked up on the target's
 next reload. Overlay is a deep merge (RFC 7396 merge-patch): source keys
 win, target-only keys are retained, an explicit `null` deletes.
 

@@ -199,7 +199,7 @@ PYBIND11_EMBEDDED_MODULE(PyJson, m) {
         if (!PY4GW::System::Instance().HasAccountEmail()) {
             return "";
         }
-        return (PY4GW::process_manager::GetModuleDirectory() / "json" /
+        return (PY4GW::process_manager::GetUserDataDirectory() /
                 PY4GW::System::Instance().GetAccountEmail()).string();
     }, "Per-account JSON directory (empty until the anchor resolves)");
 }

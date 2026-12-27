@@ -39,6 +39,10 @@ std::filesystem::path GetModuleDirectory() {
     return g_module_path.empty() ? std::filesystem::path{} : g_module_path.parent_path();
 }
 
+std::filesystem::path GetUserDataDirectory() {
+    return GetModuleDirectory() / "apps/py4gw/user_data";
+}
+
 std::filesystem::path GetProcessDirectory() {
     wchar_t buffer[MAX_PATH] = {};
     const DWORD length = ::GetModuleFileNameW(nullptr, buffer, MAX_PATH);

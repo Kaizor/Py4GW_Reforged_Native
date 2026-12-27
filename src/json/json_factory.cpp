@@ -511,11 +511,11 @@ JsonFile& JsonFactory::Open(const std::string& name, JsonScope scope) {
     }
 
     auto& document = documents_.emplace_back(std::unique_ptr<JsonFile>(new JsonFile(sanitized, scope)));
-    const std::filesystem::path root = process_manager::GetModuleDirectory();
+    const std::filesystem::path root = process_manager::GetUserDataDirectory();
     if (scope == JsonScope::Global) {
-        document->Bind(root / "json" / "Global" / sanitized);
+        document->Bind(root / "global" / sanitized);
     } else if (scope == JsonScope::Account && System::Instance().HasAccountEmail()) {
-        document->Bind(root / "json" / System::Instance().GetAccountEmail() / sanitized);
+        document->Bind(root / System::Instance().GetAccountEmail() / sanitized);
     }
     return *document;
 }
@@ -523,13 +523,13 @@ JsonFile& JsonFactory::Open(const std::string& name, JsonScope scope) {
 void JsonFactory::Update() {
     const bool anchored = System::Instance().HasAccountEmail();
     const uint64_t now = ::GetTickCount64();
-    const std::filesystem::path root = process_manager::GetModuleDirectory();
+    const std::filesystem::path root = process_manager::GetUserDataDirectory();
     const std::string email = anchored ? System::Instance().GetAccountEmail() : std::string();
 
     std::lock_guard<std::mutex> lock(registry_mutex_);
     for (auto& document : documents_) {
         if (anchored && document->scope_ == JsonScope::Account && !document->IsBound()) {
-            document->Bind(root / "json" / email / document->name_);
+            document->Bind(root / email / document->name_);
         }
         document->AutosaveTick(now);
     }
@@ -560,7 +560,7 @@ bool JsonFactory::MergePatchToAccount(const std::string& name, const json& patch
     }
 
     const std::filesystem::path target_path =
-        process_manager::GetModuleDirectory() / "json" / target_email / sanitized;
+        process_manager::GetUserDataDirectory() / target_email / sanitized;
 
     std::error_code ec;
     std::filesystem::create_directories(target_path.parent_path(), ec);

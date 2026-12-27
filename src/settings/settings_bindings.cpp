@@ -45,7 +45,7 @@ PYBIND11_EMBEDDED_MODULE(PySettings, m) {
     }), py::arg("name"), py::arg("scope") = "account",
         "Bind to a named settings document; no open/close/save needed");
 
-    // The single sanctioned document outside the settings/ jail: <module>/Py4GW.ini.
+    // The single sanctioned document outside the user_data/ jail: <module>/Py4GW.ini.
     // Takes no name - it can only ever be that one file, so it is not a jail-escape
     // surface. This is the ONLY way Python can touch the project root.
     m.def("py4gw_ini", []() {

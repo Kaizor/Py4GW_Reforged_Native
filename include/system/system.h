@@ -65,7 +65,7 @@ public:
     // Account anchor. Stepped from the update loop after injection: if the
     // client sits in character select, Enter is pushed until a map loads,
     // then the account email becomes the stable anchor for persistence under
-    // <dll_dir>/settings/<email>/ (the DLL directory, never the game folder).
+    // apps/py4gw/user_data/<email>/ beside the DLL, never in the game folder.
     void UpdateAccountAnchor();
     bool HasAccountEmail() const;
     std::string GetAccountEmail() const;

@@ -43,13 +43,13 @@
 namespace PY4GW {
 
 // Where a document's file lives, and when it becomes bound to disk:
-//   Scope::Account -> settings/<email>/<name>  (staged in memory until the
+//   Scope::Account -> user_data/<email>/<name>  (staged in memory until the
 //                                               account anchor/email resolves,
 //                                               then bound). Per-account prefs.
-//   Scope::Global  -> settings/Global/<name>   (bound immediately, shared by
+//   Scope::Global  -> user_data/global/<name>   (bound immediately, shared by
 //                                               every account on the machine).
 //   Scope::Root    -> <module>/Py4GW.ini       (the SINGLE file allowed outside
-//                                               the settings/ jail). INTERNAL
+//                                               the user_data/ jail). INTERNAL
 //                                               ONLY: not selectable by name and
 //                                               not exposed to Python's scope
 //                                               argument. Reachable solely via
@@ -191,12 +191,12 @@ public:
     // always yields the SAME IniFile. `name` is sanitized to a safe relative
     // subpath under the scope's jail. Only Account and Global are openable by
     // name - both resolve strictly under settings/. Passing Root here is a
-    // misuse: it is redirected into settings/Global and logged (see settings.cpp),
+    // misuse: it is redirected into user_data/global and logged (see settings.cpp),
     // never bound to the project root. This is the entry point Python's
     // PySettings.settings() calls straight through to.
     IniFile& Open(const std::string& name, SettingsScope scope = SettingsScope::Account);
 
-    // The ONE document permitted outside the settings/ jail: <module>/Py4GW.ini.
+    // The ONE document permitted outside the user_data/ jail: <module>/Py4GW.ini.
     // Hard-coded filename, no parameters - the only route to the project root, and
     // therefore unbypassable. Used by the few internal callers that must share the
     // launcher's root INI (autoexec, console, version). Python reaches it through
@@ -214,7 +214,7 @@ public:
 
     // --- Cross-account copy ------------------------------------------------
     // Copy config from THIS account's (name, Account) document into ANOTHER
-    // account's document on disk (settings/<target_email>/<name>). The caller
+    // account's document on disk (user_data/<target_email>/<name>). The caller
     // reads its own live document; the values are OVERLAID onto the target's file
     // (existing target keys not present in the source are left untouched). The
     // target account's running client sees them on its next reload
@@ -235,14 +235,14 @@ public:
     // Like Copy*, but the values are SUPPLIED by the caller (an explicit
     // key->value mapping - e.g. a saved profile or transformed settings) rather
     // than read from the caller's own document. Overlaid onto the target's
-    // section in settings/<target_email>/<name>.
+    // section in user_data/<target_email>/<name>.
     bool ApplySectionToAccount(const std::string& name, const std::string& section,
                                const std::vector<std::pair<std::string, std::string>>& values,
                                const std::string& target_email);
 
 private:
     // Shared writer: overlay (section, key, value) triples read from the caller's
-    // own document onto settings/<target_email>/<name>, then save.
+    // own document onto user_data/<target_email>/<name>, then save.
     bool WriteTriplesToAccount(
         const std::string& name,
         const std::vector<std::tuple<std::string, std::string, std::string>>& triples,

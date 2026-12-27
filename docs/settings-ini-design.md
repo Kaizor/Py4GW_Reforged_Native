@@ -7,7 +7,7 @@ Owner module: `settings/` (top-level module, sibling of `system/`).
 
 ## Goals
 
-- Per-account persistence anchored at `settings/<email>/` (the account
+- Per-account persistence anchored at `user_data/<email>/` (the account
   anchor owned by `System`), rooted at the DLL directory, never the game
   process working directory.
 - INI on disk: line-oriented, hand-editable, damage-local (a bad line
@@ -68,7 +68,7 @@ Process-wide singleton owning every `IniFile`.
   settings tree. Opening the same (name, scope) twice returns the same
   document. Parent folders are created on bind.
 - Scopes (multi-account environment):
-  - `Scope::Account` (default): `settings/<email>/<name>`. Staged in
+  - `Scope::Account` (default): `user_data/<email>/<name>`. Staged in
     memory until the account anchor resolves.
   - `Scope::Global`: `settings/<name>` - account-independent, shared by
     every client. Binds and loads immediately at injection (no anchor
@@ -81,7 +81,7 @@ Process-wide singleton owning every `IniFile`.
 - `Update()` - stepped from the runtime update loop:
   1. Anchor binding: while `System::HasAccountEmail()` is false, open
      account-scoped documents exist purely in memory (staged mode). When
-     the anchor resolves, each binds to `settings/<email>/<name>`, loads
+     the anchor resolves, each binds to `user_data/<email>/<name>`, loads
      whatever is on disk, then re-applies staged writes on top (staged
      writes win: they are newest) and flushes.
   2. Debounced autosave: a dirty document is flushed when quiet for
@@ -89,7 +89,7 @@ Process-wide singleton owning every `IniFile`.
 - `FlushAll()` - wired into shutdown before the Python runtime tears
   down, so nothing is lost on exit.
 - Cross-account copy - push this account's config into **another** account's
-  document on disk (`settings/<target_email>/<name>`), at three
+  document on disk (`user_data/<target_email>/<name>`), at three
   granularities:
   - `CopyDocumentToAccount(name, target_email)` - the whole file.
   - `CopySectionToAccount(name, section, target_email)` - one section.

@@ -40,7 +40,7 @@ constexpr float kDefaultWindowRounding = 4.0f;   // == Py4GW theme WindowRoundin
 constexpr float kDefaultWindowBgAlpha = 0.8431f;  // == Py4GW theme WindowBg alpha (215/255)
 
 // Ini persistence stays disabled until the account anchor is resolved; then
-// ImGui reads/writes its layout under <dll_dir>/settings/<email>/imgui.ini.
+// ImGui reads/writes its layout under user_data/<email>/imgui.ini.
 void ApplyAccountIniPath() {
     if (g_account_ini_applied) {
         return;

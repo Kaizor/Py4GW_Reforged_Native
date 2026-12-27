@@ -44,9 +44,9 @@
 namespace PY4GW {
 
 // Where a document's file lives, and when it becomes bound to disk:
-//   Scope::Account -> json/<email>/<name>  (staged in memory until the account
+//   Scope::Account -> user_data/<email>/<name>  (staged in memory until the account
 //                                           anchor/email resolves, then bound).
-//   Scope::Global  -> json/Global/<name>   (bound immediately, shared by every
+//   Scope::Global  -> user_data/global/<name>   (bound immediately, shared by every
 //                                           account/process; save is locked +
 //                                           journal-merged).
 // There is deliberately NO Root scope for JSON: every JSON document lives strictly
@@ -174,7 +174,7 @@ public:
 
     // --- Cross-account copy ------------------------------------------------
     // Push config from THIS account's (name, Account) document into ANOTHER
-    // account's file on disk (json/<target_email>/<name>). Overlay is a deep
+    // account's file on disk (user_data/<target_email>/<name>). Overlay is a deep
     // merge-patch (source wins, target-only keys retained, null deletes). The
     // target write takes the cross-process lock. Returns false on a rejected
     // email / save failure; copying an empty subtree is a success.
@@ -187,7 +187,7 @@ public:
 
 private:
     // Shared writer: deep-merge `patch` (a full-document patch) onto
-    // json/<target_email>/<name> under the cross-process lock, then save.
+    // user_data/<target_email>/<name> under the cross-process lock, then save.
     bool MergePatchToAccount(const std::string& name, const nlohmann::json& patch,
                              const std::string& target_email);
 
