@@ -11,7 +11,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 - hosts an embedded CPython interpreter through pybind11,
 - renders a Dear ImGui overlay and runs user Python scripts.
 
-The build output `Py4GW.dll` is written to the **repo root** (not a `bin/` dir) so it sits beside the `fonts/`, `scripts/`, and `offsets/` payload directories it loads at runtime.
+The build output `Py4GW.dll` is written to the **repo root** (not a `bin/` dir). It runs from the root of `Py4GW_Reforged`, where it finds its files under `apps/py4gw/engine/`: `game/native/offsets/`, `basics/assets/fonts/` and `basics/assets/defaults/`.
 
 ## Build
 
@@ -27,7 +27,7 @@ cmake -S . -B build -A Win32
 cmake --build build --config RelWithDebInfo
 ```
 
-The DLL is emitted directly into the repo root, next to the `fonts/`, `scripts/`, and `offsets/` payload directories it loads at runtime (`Patterns::Initialize()` defaults to `<module_dir>/offsets`), so no copy step is needed. There are no automated tests; validation is "it builds + a forced startup/shutdown path works" (see migration docs).
+The DLL is emitted directly into the repo root. Copy it to the root of `Py4GW_Reforged` to run it, together with `offsets/` if that changed (to `apps/py4gw/engine/game/native/offsets/`). There are no automated tests; validation is "it builds + a forced startup/shutdown path works" (see migration docs).
 
 Source files are globbed (`GLOB_RECURSE` with `CONFIGURE_DEPENDS`) from `src/**/*.cpp`, so **adding a new `.cpp` requires re-running CMake configure**. ImGui addon sources (`src/imgui/addons/`) are compiled into a separate `imgui_addons` static lib, not the main target. `base/error_handling.h` is force-included (`/FI`) into every translation unit of `Py4GW` and `imgui_addons`.
 

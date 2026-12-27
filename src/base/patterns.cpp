@@ -658,7 +658,7 @@ bool Patterns::Initialize(const std::filesystem::path& directory) {
     }
 
     const std::filesystem::path pattern_directory = directory.empty()
-        ? process_manager::GetModuleDirectory() / "offsets"
+        ? process_manager::GetModuleDirectory() / "apps/py4gw/engine/game/native/offsets"
         : directory;
     if (pattern_directory.empty() || !std::filesystem::exists(pattern_directory)) {
         Logger::Instance().LogError("Pattern directory not found: " + pattern_directory.string(), "patterns");

@@ -8,7 +8,7 @@
 
 - Windows and Win32 are mandatory.
 - 32-bit matters for both build assumptions and runtime behavior.
-- The DLL is emitted into the repo root beside `fonts/`, `scripts/`, and `offsets/`.
+- The DLL is emitted into the repo root. It runs from the root of `Py4GW_Reforged`, where it finds its files under `apps/py4gw/engine/`: `game/native/offsets/`, `basics/assets/fonts/` and `basics/assets/defaults/`.
 - Do not treat `build/` as source-of-truth architecture.
 - There is no automated test suite; validation is targeted and build-centric.
 - Docs are ASCII-only.

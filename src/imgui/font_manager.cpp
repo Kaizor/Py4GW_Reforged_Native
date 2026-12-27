@@ -182,13 +182,13 @@ bool FontManager::ResolveFontDirectory() {
         return true;
     }
 
-    std::filesystem::path directory = PY4GW::process_manager::GetModuleDirectory() / "Assets" / "Fonts";
+    std::filesystem::path directory = PY4GW::process_manager::GetModuleDirectory() / "apps/py4gw/engine/basics/assets/fonts";
     if (std::filesystem::exists(directory)) {
         font_dir_ = directory.string();
         return true;
     }
 
-    directory = PY4GW::process_manager::GetProcessDirectory() / "Assets" / "Fonts";
+    directory = PY4GW::process_manager::GetProcessDirectory() / "apps/py4gw/engine/basics/assets/fonts";
     if (std::filesystem::exists(directory)) {
         font_dir_ = directory.string();
         return true;

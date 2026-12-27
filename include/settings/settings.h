@@ -152,7 +152,7 @@ private:
 
     // Locked helpers (caller already holds mutex_):
     bool LoadLocked();                 // read + parse the file into sections_
-    void SeedFromTemplateLocked();     // seed a brand-new file from settings/Defaults/*.cfg
+    void SeedFromTemplateLocked();     // seed a brand-new file from defaults/settings/*.cfg
     bool SaveLocked();                 // serialize + write, clear dirty
     bool WriteMergedGlobalLocked();    // locked read-merge-write for Global scope
     std::string SerializeLocked() const;

@@ -101,16 +101,12 @@ The project uses standard Windows-oriented reductions:
 
 ## Post-Build Behavior
 
-The build copies `offsets/` beside the built DLL:
+The build copies nothing. Copy these to `Py4GW_Reforged` by hand:
 
-- source: repo `offsets/`
-- destination: `$<TARGET_FILE_DIR:Py4GW>/offsets`
+- `Py4GW.dll` to its root
+- `offsets/` to `apps/py4gw/engine/game/native/offsets/`, when it changed
 
-This is important because `Patterns::Initialize()` defaults to:
-
-- `module_directory / "offsets"`
-
-Without that copy step, runtime pattern loading would depend on the current working directory or manual file placement.
+`Patterns::Initialize()` reads `module_directory / "apps/py4gw/engine/game/native/offsets"`.
 
 ## Dependency Roles
 

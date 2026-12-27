@@ -334,7 +334,7 @@ void JsonFile::SeedFromTemplateLocked() {
     }
 
     const std::filesystem::path defaults =
-        process_manager::GetModuleDirectory() / "json" / "Defaults";
+        process_manager::GetModuleDirectory() / "apps/py4gw/engine/basics/assets/defaults/json";
 
     std::error_code ec;
     std::filesystem::path template_path = defaults / name_;

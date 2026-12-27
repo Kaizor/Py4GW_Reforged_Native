@@ -186,7 +186,7 @@ void IniFile::Bind(const std::filesystem::path& path) {
 
 void IniFile::SeedFromTemplateLocked() {
     const std::filesystem::path defaults =
-        process_manager::GetModuleDirectory() / "settings" / "Defaults";
+        process_manager::GetModuleDirectory() / "apps/py4gw/engine/basics/assets/defaults/settings";
 
     // Template name mirrors the document name with a .cfg extension; fall back
     // to a shared default_template.cfg. Keys in these templates are already

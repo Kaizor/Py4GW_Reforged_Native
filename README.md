@@ -66,9 +66,12 @@ Or plainly:
     cmake -S . -B build -A Win32
     cmake --build build --config RelWithDebInfo
 
-The resulting `Py4GW.dll` is written to the repo root, next to the runtime
-payload directories (`Assets/Fonts/`, `scripts/`, `offsets/`) it loads at startup, so
-no copy step is needed.
+The resulting `Py4GW.dll` is written to the repo root. To run it, copy it to the root of
+`Py4GW_Reforged`. It finds its files there, under `apps/py4gw/engine/`:
+
+- `game/native/offsets/`: copy `offsets/` here when it changes
+- `basics/assets/fonts/`
+- `basics/assets/defaults/`
 
 ## Contributing
 
